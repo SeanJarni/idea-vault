@@ -28,13 +28,13 @@
 --spark:light-dark(#D4812A,#E8A852);--spark-soft:light-dark(rgba(212,129,42,.11),rgba(232,168,82,.14));
 --sky:light-dark(#4D7C94,#84B4CC);--sky-soft:light-dark(rgba(77,124,148,.10),rgba(132,180,204,.13));--brass:light-dark(#C88A2E,#EAB35E);
 --glow:light-dark(rgba(242,206,148,.24),rgba(232,168,82,.10));--shadow:light-dark(rgba(39,43,46,.045),rgba(0,0,0,.28));
---foot:#22262A;--card:0 6px 22px var(--shadow);--halo:250,249,245;--top:#F4F5F2;
+--foot:#22262A;--card:0 6px 22px var(--shadow);--halo:250,249,245;--top:#F4F5F2;--hair:rgba(0,0,0,.08);--hshade:rgba(0,0,0,.2);
 --bg-img:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%);
 --serif:Newsreader,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0}
-html{background:var(--desk)}
+html{background:var(--top)}
 #scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
 html,body{overscroll-behavior:none;height:100%;overflow:hidden}
@@ -51,7 +51,8 @@ svg{width:18px;height:18px;flex:none}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 32px;margin-bottom:-22px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+header{position:sticky;top:0;z-index:10;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 12px;transition:box-shadow .2s}
+header.lift{box-shadow:0 1px 0 var(--hair),0 10px 18px -12px var(--hshade)}
 .top{display:flex;align-items:center;gap:10px}
 .brand{flex:1}
 .brand h1{margin:0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
@@ -143,7 +144,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div><div class="fbrand"><img src="icons/apple-touch-icon-v2.png" alt=""><b>Idea Vault</b></div><p class="ftag">Catch it before it drifts.</p></div>
   <nav class="fnav"><button type="button" data-go="inbox">Inbox</button><button type="button" data-go="star">Starred</button><button type="button" data-go="arch">Archived</button><button type="button" data-go="backup">Back up data</button></nav>
   <div class="fmeta" id="fmeta"></div>
-  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0 &middot; Atlanta, GA</span></div>
+  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.1 &middot; Atlanta, GA</span></div>
 </div></footer>
 </div>
 
@@ -274,8 +275,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#2d1042;--ink2:#4d365c;--mute:#8a7aa3;--spark:#ef6c26;--spark-soft:rgba(239,108,38,.16);
 --sky:#6a3fb5;--sky-soft:rgba(106,63,181,.12);--brass:#e0571b;--shadow:rgba(90,40,120,.14);
 --card:0 6px 18px rgba(210,120,190,.25);--foot:#2b123d;
---halo:255,205,165;--top:#dcbde6;
---bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 95vw 42vh at 50% 0%,rgba(243,198,184,.95),rgba(243,198,184,.35) 55%,transparent 80%),linear-gradient(#dcbde6,#d1b4f0 42%,#bca2eb)}
+--halo:255,205,165;--top:#dcbde6;--hair:rgba(45,16,66,.13);--hshade:rgba(90,40,120,.35);
+--bg-img:radial-gradient(ellipse 95vw 40vh at 50% 24%,rgba(243,198,184,.9),rgba(243,198,184,.35) 55%,transparent 80%),linear-gradient(#dcbde6,#d1b4f0 42%,#bca2eb)}
 [data-theme=default-purple] .brand h1{color:#2d1042}
 [data-theme=default-purple] .brand p{color:#4d365c}
 [data-theme=default-purple] #theme,[data-theme=default-purple] #bkBtn{background:#fde0b8;color:#3b1f4f}
@@ -297,8 +298,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#fce4bc;--ink2:#e5cbb0;--mute:#c9a98c;--spark:#ff9d2e;--spark-soft:rgba(255,157,46,.16);
 --sky:#f7b86f;--sky-soft:rgba(247,184,111,.14);--brass:#ffd99c;--shadow:rgba(0,0,0,.4);--foot:#0e0914;
 --card:inset 0 1px 0 rgba(255,205,140,.45),inset 0 -1px 0 rgba(255,160,70,.3),0 -8px 22px -12px rgba(255,165,75,.7),0 10px 26px -14px rgba(255,140,50,.6),0 0 18px rgba(255,140,50,.14);
---halo:255,155,70;--top:#1b1226;
---bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 90vw 40vh at 50% 0%,rgba(217,119,36,.28),transparent 75%),radial-gradient(ellipse 80vw 35vh at 50% 55%,rgba(217,119,36,.13),transparent 75%),linear-gradient(#1b1226,#140d1d)}
+--halo:255,155,70;--top:#1b1226;--hair:rgba(255,170,90,.3);--hshade:rgba(0,0,0,.6);
+--bg-img:radial-gradient(ellipse 90vw 38vh at 50% 22%,rgba(217,119,36,.26),transparent 75%),radial-gradient(ellipse 80vw 35vh at 50% 55%,rgba(217,119,36,.13),transparent 75%),linear-gradient(#1b1226,#140d1d)}
 [data-theme=desert-glow] .brand h1{color:#ffd99c;text-shadow:0 0 16px rgba(255,165,60,.65)}
 [data-theme=desert-glow] .brand p{color:#e5cbb0}
 [data-theme=desert-glow] #theme,[data-theme=desert-glow] #bkBtn{background:rgba(180,100,45,.28);border:1px solid rgba(255,160,70,.7);box-shadow:0 0 18px rgba(255,150,60,.45);color:#ffd99c}
@@ -325,8 +326,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#f6d59e;--ink2:#d4b89f;--mute:#b59e8d;--spark:#f28c28;--spark-soft:rgba(242,140,40,.15);
 --sky:#f2b36b;--sky-soft:rgba(242,179,107,.12);--brass:#f5c578;--shadow:rgba(0,0,0,.35);--foot:#0a0710;
 --card:0 0 12px rgba(230,120,30,.18);
---halo:240,165,90;--top:#181124;
---bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 85vw 38vh at 50% 0%,rgba(217,119,6,.18),transparent 75%),linear-gradient(#181124,#0f0a17)}
+--halo:240,165,90;--top:#181124;--hair:rgba(245,197,120,.2);--hshade:rgba(0,0,0,.6);
+--bg-img:radial-gradient(ellipse 85vw 36vh at 50% 22%,rgba(217,119,6,.17),transparent 75%),linear-gradient(#181124,#0f0a17)}
 [data-theme=arabian-nights] .brand h1{color:#f5c578;text-shadow:0 0 12px rgba(245,166,35,.45)}
 [data-theme=arabian-nights] .brand p{color:#d4b89f}
 [data-theme=arabian-nights] #theme,[data-theme=arabian-nights] #bkBtn{background:rgba(45,32,56,.85);border:1px solid rgba(235,155,75,.5);box-shadow:0 0 14px rgba(235,155,75,.25);color:#f5c578}
@@ -658,7 +659,8 @@ const syncFade = () => {
   const cut = Math.min(under, d.height + 72), t = Math.min(under / (d.height * 2.5), 1), p = t * t * (3 - 2 * t);
   dockEl.style.setProperty('--cut', cut + 'px'); dockEl.style.setProperty('--p', p.toFixed(3));
 };
-$('#scroller').addEventListener('scroll', syncFade, { passive: true }); addEventListener('resize', syncFade);
+$('#scroller').addEventListener('scroll', syncFade, { passive: true });
+const hdr = $('header'); $('#scroller').addEventListener('scroll', e => hdr.classList.toggle('lift', e.target.scrollTop > 4), { passive: true }); addEventListener('resize', syncFade);
 const fadeRO = new ResizeObserver(syncFade); fadeRO.observe($('main')); syncFade();
 
 /* ---------- toast ---------- */
