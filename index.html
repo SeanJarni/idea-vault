@@ -146,7 +146,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock{--cut:0px;--p:0}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.dock::before{background:linear-gradient(to top,var(--desk) 78%,transparent);clip-path:inset(0 0 var(--cut) 0)}
+.dock::before{top:-64px;background:linear-gradient(to top,var(--desk) 0%,var(--desk) 52%,color-mix(in srgb,var(--desk) 75%,transparent) 66%,color-mix(in srgb,var(--desk) 35%,transparent) 82%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
 .dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.15) 42%,transparent 74%);opacity:var(--p)}
 .dock form{box-shadow:0 0 56px 10px rgba(250,249,245,calc(.26*var(--p))),0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 .dock .col{pointer-events:auto}
