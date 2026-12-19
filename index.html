@@ -120,7 +120,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 </main>
 
 <style>
-.appfoot{background:#22262A;color:#E6E3DD;padding:28px 0 26px;margin-bottom:calc(178px + env(safe-area-inset-bottom));position:relative}
+.appfoot{background:#22262A;color:#E6E3DD;padding:28px 0 calc(204px + env(safe-area-inset-bottom));position:relative}
 .appfoot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#D4812A,#F0B969,#4D7C94)}
 .appfoot .fin{display:grid;gap:16px}
 .fbrand{display:flex;align-items:center;gap:10px}
@@ -140,7 +140,8 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 </div></footer>
 
 <style>
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--desk) 78%,transparent)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
+.dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
 #txt::placeholder{font-style:italic;color:var(--mute)}
