@@ -31,10 +31,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--desk)}
+#scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
-html,body{overscroll-behavior:none}
+html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 button,input,textarea,label{touch-action:manipulation}
-body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background:radial-gradient(ellipse 80% 38% at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk)}
+body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background:radial-gradient(ellipse 80% 38% at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:999px;padding:0 14px;font-family:var(--sans);font-weight:700;font-size:14px}
 :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
@@ -68,6 +69,7 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--desk)
 .pill .n{opacity:.6;margin-left:4px}
 .pill[aria-pressed=true]{background:var(--sky);color:var(--paper)}
 </style>
+<div id="scroller">
 <header>
   <div class="col">
     <div class="top">
@@ -138,9 +140,10 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div class="fmeta" id="fmeta"></div>
   <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 1.0 &middot; Atlanta, GA</span></div>
 </div></footer>
+</div>
 
 <style>
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .25s}
 .dock::before{background:linear-gradient(to top,var(--desk) 78%,transparent)}
 .dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.15) 42%,transparent 74%);opacity:0}
@@ -324,24 +327,6 @@ const patch = (id, ch) => { const i = find(id); if (i) save({ ...i, ...ch, updat
 
 /* ---------- capture ---------- */
 const txt = $('#txt');
-/* Tapping the capture box: open the keyboard without jumping the page.
-   iPhone normally scrolls the whole page down when a box pinned to the bottom gets focus. */
-let holdY = null, holdT = 0, tapX = 0, tapY = 0;
-txt.addEventListener('touchstart', e => { const t = e.touches[0]; tapX = t.clientX; tapY = t.clientY; }, { passive: true });
-txt.addEventListener('touchend', e => {
-  if (document.activeElement === txt) return; // already typing: let taps place the cursor normally
-  const t = e.changedTouches[0]; if (Math.abs(t.clientX - tapX) > 10 || Math.abs(t.clientY - tapY) > 10) return;
-  e.preventDefault(); holdY = scrollY; holdT = Date.now(); txt.focus({ preventScroll: true });
-}, { passive: false });
-txt.addEventListener('focus', () => { if (holdY === null) { holdY = scrollY; holdT = Date.now(); } });
-addEventListener('scroll', () => { if (holdY !== null && Date.now() - holdT < 700 && Math.abs(scrollY - holdY) > 2) scrollTo(0, holdY); }, { passive: true });
-txt.addEventListener('blur', () => { holdY = null; });
-/* With the keyboard up, lift the capture box to sit right on top of it. */
-const vv = window.visualViewport;
-if (vv) {
-  const lift = () => { const gap = Math.max(0, innerHeight - vv.height - vv.offsetTop); $('.dock').style.transform = gap > 40 ? `translateY(${-gap}px)` : ''; };
-  vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift);
-}
 const grow = () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 180) + 'px'; };
 txt.addEventListener('input', grow);
 function catchIt(){
@@ -533,13 +518,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#bveil'
 /* ---------- footer ---------- */
 document.querySelectorAll('.fnav button').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.go === 'backup') { openB(); return; }
-  setView(b.dataset.go); scrollTo({ top: 0, behavior: 'smooth' });
+  setView(b.dataset.go); $('#scroller').scrollTo({ top: 0, behavior: 'smooth' });
 }));
 /* the fade behind the capture box takes the color of whatever is under it */
 const footEl = $('.appfoot'), dockEl = $('.dock');
 const syncFade = () => { dockEl.classList.toggle('onfoot', footEl.getBoundingClientRect().top < dockEl.getBoundingClientRect().top + dockEl.offsetHeight * 0.35); };
-addEventListener('scroll', syncFade, { passive: true }); addEventListener('resize', syncFade);
-const fadeRO = new ResizeObserver(syncFade); fadeRO.observe(document.body); syncFade();
+$('#scroller').addEventListener('scroll', syncFade, { passive: true }); addEventListener('resize', syncFade);
+const fadeRO = new ResizeObserver(syncFade); fadeRO.observe($('main')); syncFade();
 
 /* ---------- toast ---------- */
 let tt;
