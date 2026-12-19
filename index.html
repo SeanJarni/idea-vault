@@ -28,7 +28,7 @@
 --spark:light-dark(#D4812A,#E8A852);--spark-soft:light-dark(rgba(212,129,42,.11),rgba(232,168,82,.14));
 --sky:light-dark(#4D7C94,#84B4CC);--sky-soft:light-dark(rgba(77,124,148,.10),rgba(132,180,204,.13));--brass:light-dark(#C88A2E,#EAB35E);
 --glow:light-dark(rgba(242,206,148,.24),rgba(232,168,82,.10));--shadow:light-dark(rgba(39,43,46,.045),rgba(0,0,0,.28));
---foot:#22262A;--card:0 6px 22px var(--shadow);
+--foot:#22262A;--card:0 6px 22px var(--shadow);--halo:250,249,245;--top:#F4F5F2;
 --bg-img:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%);
 --serif:Newsreader,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -57,7 +57,8 @@ header{position:sticky;top:0;z-index:10;background-color:var(--desk);background-
 .brand h1{margin:0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
 .brand p{margin:2px 0 0;font-style:italic;color:var(--ink2);font-size:15px}
 #theme,#bkBtn{width:44px;padding:0;display:grid;place-items:center;color:var(--ink2);background:var(--slip);box-shadow:0 6px 22px var(--shadow)}
-.tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto}
+.tabs{display:flex;gap:6px;margin:2px -14px -12px;padding:10px 14px 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;color:var(--ink2);background:transparent}
 .tabs button .n{font:500 12px var(--mono);margin-left:6px;color:var(--mute)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--desk)}
@@ -142,7 +143,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div><div class="fbrand"><img src="icons/apple-touch-icon-v2.png" alt=""><b>Idea Vault</b></div><p class="ftag">Catch it before it drifts.</p></div>
   <nav class="fnav"><button type="button" data-go="inbox">Inbox</button><button type="button" data-go="star">Starred</button><button type="button" data-go="arch">Archived</button><button type="button" data-go="backup">Back up data</button></nav>
   <div class="fmeta" id="fmeta"></div>
-  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 1.2 &middot; Atlanta, GA</span></div>
+  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 1.2.1 &middot; Atlanta, GA</span></div>
 </div></footer>
 </div>
 
@@ -151,8 +152,8 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{--cut:0px;--p:0}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .dock::before{top:-72px;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
-.dock::after{top:-130px;background:radial-gradient(closest-side at 50% 62%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.18) 40%,rgba(250,249,245,.06) 72%,transparent 100%);background-size:100% 100%;opacity:var(--p)}
-.dock form{box-shadow:0 0 56px 10px rgba(250,249,245,calc(.26*var(--p))),0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
+.dock::after{top:-130px;background:radial-gradient(closest-side at 50% 62%,rgba(var(--halo),.2) 0%,rgba(var(--halo),.1) 40%,rgba(var(--halo),.03) 72%,transparent 100%);background-size:100% 100%;opacity:var(--p)}
+.dock form{box-shadow:0 0 44px 6px rgba(var(--halo),calc(.16*var(--p))),0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 .dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
@@ -273,7 +274,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#2d1042;--ink2:#4d365c;--mute:#8a7aa3;--spark:#ef6c26;--spark-soft:rgba(239,108,38,.16);
 --sky:#6a3fb5;--sky-soft:rgba(106,63,181,.12);--brass:#e0571b;--shadow:rgba(90,40,120,.14);
 --card:0 6px 18px rgba(210,120,190,.25);--foot:#2b123d;
---bg-img:radial-gradient(ellipse 95vw 42vh at 50% 0%,rgba(243,198,184,.95),rgba(243,198,184,.35) 55%,transparent 80%),linear-gradient(#dcbde6,#d1b4f0 42%,#bca2eb)}
+--halo:255,205,165;--top:#dcbde6;
+--bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 95vw 42vh at 50% 0%,rgba(243,198,184,.95),rgba(243,198,184,.35) 55%,transparent 80%),linear-gradient(#dcbde6,#d1b4f0 42%,#bca2eb)}
 [data-theme=default-purple] .brand h1{color:#2d1042}
 [data-theme=default-purple] .brand p{color:#4d365c}
 [data-theme=default-purple] #theme,[data-theme=default-purple] #bkBtn{background:#fde0b8;color:#3b1f4f}
@@ -295,7 +297,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#fce4bc;--ink2:#e5cbb0;--mute:#c9a98c;--spark:#ff9d2e;--spark-soft:rgba(255,157,46,.16);
 --sky:#f7b86f;--sky-soft:rgba(247,184,111,.14);--brass:#ffd99c;--shadow:rgba(0,0,0,.4);--foot:#0e0914;
 --card:inset 0 1px 0 rgba(255,205,140,.45),inset 0 -1px 0 rgba(255,160,70,.3),0 -8px 22px -12px rgba(255,165,75,.7),0 10px 26px -14px rgba(255,140,50,.6),0 0 18px rgba(255,140,50,.14);
---bg-img:radial-gradient(ellipse 90vw 40vh at 50% 0%,rgba(217,119,36,.28),transparent 75%),radial-gradient(ellipse 80vw 35vh at 50% 55%,rgba(217,119,36,.13),transparent 75%),linear-gradient(#1b1226,#140d1d)}
+--halo:255,155,70;--top:#1b1226;
+--bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 90vw 40vh at 50% 0%,rgba(217,119,36,.28),transparent 75%),radial-gradient(ellipse 80vw 35vh at 50% 55%,rgba(217,119,36,.13),transparent 75%),linear-gradient(#1b1226,#140d1d)}
 [data-theme=desert-glow] .brand h1{color:#ffd99c;text-shadow:0 0 16px rgba(255,165,60,.65)}
 [data-theme=desert-glow] .brand p{color:#e5cbb0}
 [data-theme=desert-glow] #theme,[data-theme=desert-glow] #bkBtn{background:rgba(180,100,45,.28);border:1px solid rgba(255,160,70,.7);box-shadow:0 0 18px rgba(255,150,60,.45);color:#ffd99c}
@@ -322,7 +325,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 --ink:#f6d59e;--ink2:#d4b89f;--mute:#b59e8d;--spark:#f28c28;--spark-soft:rgba(242,140,40,.15);
 --sky:#f2b36b;--sky-soft:rgba(242,179,107,.12);--brass:#f5c578;--shadow:rgba(0,0,0,.35);--foot:#0a0710;
 --card:0 0 12px rgba(230,120,30,.18);
---bg-img:radial-gradient(ellipse 85vw 38vh at 50% 0%,rgba(217,119,6,.18),transparent 75%),linear-gradient(#181124,#0f0a17)}
+--halo:240,165,90;--top:#181124;
+--bg-img:linear-gradient(var(--top),transparent 110px),radial-gradient(ellipse 85vw 38vh at 50% 0%,rgba(217,119,6,.18),transparent 75%),linear-gradient(#181124,#0f0a17)}
 [data-theme=arabian-nights] .brand h1{color:#f5c578;text-shadow:0 0 12px rgba(245,166,35,.45)}
 [data-theme=arabian-nights] .brand p{color:#d4b89f}
 [data-theme=arabian-nights] #theme,[data-theme=arabian-nights] #bkBtn{background:rgba(45,32,56,.85);border:1px solid rgba(235,155,75,.5);box-shadow:0 0 14px rgba(235,155,75,.25);color:#f5c578}
