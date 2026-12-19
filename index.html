@@ -35,7 +35,7 @@
 
 *{box-sizing:border-box;min-width:0}
 html{background:var(--top)}
-#scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+#scroller{position:absolute;inset:0;padding-top:var(--hh,232px);overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
 html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 button,input,textarea,label{touch-action:manipulation}
@@ -51,7 +51,7 @@ svg{width:18px;height:18px;flex:none}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background-color:var(--top);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 12px;transition:box-shadow .2s}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background-color:var(--top);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 12px;transition:box-shadow .2s}
 @media (display-mode:standalone){header{padding-top:22px}}
 header.lift{box-shadow:0 1px 0 var(--hair),0 10px 18px -12px var(--hshade)}
 .top{display:flex;align-items:center;gap:10px}
@@ -145,7 +145,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div><div class="fbrand"><img src="icons/apple-touch-icon-v2.png" alt=""><b>Idea Vault</b></div><p class="ftag">Catch it before it drifts.</p></div>
   <nav class="fnav"><button type="button" data-go="inbox">Inbox</button><button type="button" data-go="star">Starred</button><button type="button" data-go="arch">Archived</button><button type="button" data-go="backup">Back up data</button></nav>
   <div class="fmeta" id="fmeta"></div>
-  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.3 &middot; Atlanta, GA</span></div>
+  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.4 &middot; Atlanta, GA</span></div>
 </div></footer>
 </div>
 
@@ -661,7 +661,8 @@ const syncFade = () => {
   dockEl.style.setProperty('--cut', cut + 'px'); dockEl.style.setProperty('--p', p.toFixed(3));
 };
 $('#scroller').addEventListener('scroll', syncFade, { passive: true });
-const hdr = $('header'); $('#scroller').addEventListener('scroll', e => hdr.classList.toggle('lift', e.target.scrollTop > 4), { passive: true }); addEventListener('resize', syncFade);
+const hdr = $('header');
+const hRO = new ResizeObserver(() => document.documentElement.style.setProperty('--hh', hdr.offsetHeight + 'px')); hRO.observe(hdr); $('#scroller').addEventListener('scroll', e => hdr.classList.toggle('lift', e.target.scrollTop > 4), { passive: true }); addEventListener('resize', syncFade);
 const fadeRO = new ResizeObserver(syncFade); fadeRO.observe($('main')); syncFade();
 
 /* ---------- toast ---------- */
