@@ -141,6 +141,10 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 
 <style>
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
+.dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .25s}
+.dock::before{background:linear-gradient(to top,var(--desk) 78%,transparent)}
+.dock::after{background:linear-gradient(to top,#22262A 78%,transparent);opacity:0}
+.dock.onfoot::before{opacity:0}.dock.onfoot::after{opacity:1}
 .dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
@@ -511,6 +515,11 @@ document.querySelectorAll('.fnav button').forEach(b => b.addEventListener('click
   if (b.dataset.go === 'backup') { openB(); return; }
   setView(b.dataset.go); scrollTo({ top: 0, behavior: 'smooth' });
 }));
+/* the fade behind the capture box takes the color of whatever is under it */
+const footEl = $('.appfoot'), dockEl = $('.dock');
+const syncFade = () => { dockEl.classList.toggle('onfoot', footEl.getBoundingClientRect().top < dockEl.getBoundingClientRect().top + dockEl.offsetHeight * 0.35); };
+addEventListener('scroll', syncFade, { passive: true }); addEventListener('resize', syncFade);
+const fadeRO = new ResizeObserver(syncFade); fadeRO.observe(document.body); syncFade();
 
 /* ---------- toast ---------- */
 let tt;
