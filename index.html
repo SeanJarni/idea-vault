@@ -145,7 +145,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div><div class="fbrand"><img src="icons/apple-touch-icon-v2.png" alt=""><b>Idea Vault</b></div><p class="ftag">Catch it before it drifts.</p></div>
   <nav class="fnav"><button type="button" data-go="inbox">Inbox</button><button type="button" data-go="star">Starred</button><button type="button" data-go="arch">Archived</button><button type="button" data-go="backup">Back up data</button></nav>
   <div class="fmeta" id="fmeta"></div>
-  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.5 &middot; Atlanta, GA</span></div>
+  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.6 &middot; Atlanta, GA</span></div>
 </div></footer>
 </div>
 
@@ -672,6 +672,16 @@ function toast(msg, undo){ $('#tMsg').textContent = msg; $('#undo').style.displa
 $('#undo').addEventListener('click', () => { if (lastDel) { save(lastDel); lastDel = null; } $('#toast').style.display = 'none'; });
 
 render();
+/* Keep the page itself parked at the very top. If the whole page drifts even a few pixels
+   (it can after a sheet closes), iPhone treats it as scrolled and lays its frosted blur over the header. */
+const typing = () => document.activeElement && document.activeElement.matches('input,textarea');
+const park = () => { if (!typing() && (window.scrollY || window.scrollX || document.documentElement.scrollTop || document.body.scrollTop)) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } };
+addEventListener('scroll', park, { passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) park(); });
+document.addEventListener('focusout', () => setTimeout(park, 350));
+['#sveil', '#bveil', '#veil'].forEach(id => new MutationObserver(() => { setTimeout(park, 50); setTimeout(park, 450); }).observe($(id), { attributes: true, attributeFilter: ['class', 'style'] }));
+park();
+
 /* Updates: check for a new version whenever the app is opened or brought back,
    and switch to it right away unless you're in the middle of typing. */
 if ('serviceWorker' in navigator && window.isSecureContext) {
