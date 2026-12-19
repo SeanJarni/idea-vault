@@ -143,8 +143,10 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .25s}
 .dock::before{background:linear-gradient(to top,var(--desk) 78%,transparent)}
-.dock::after{background:linear-gradient(to top,#22262A 78%,transparent);opacity:0}
+.dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.17) 0%,rgba(250,249,245,.07) 42%,transparent 72%);opacity:0}
 .dock.onfoot::before{opacity:0}.dock.onfoot::after{opacity:1}
+.dock form{transition:box-shadow .25s}
+.dock.onfoot form{box-shadow:0 0 44px 4px rgba(250,249,245,.12),0 10px 30px rgba(0,0,0,.35)}
 .dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
