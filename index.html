@@ -143,10 +143,10 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .25s}
 .dock::before{background:linear-gradient(to top,var(--desk) 78%,transparent)}
-.dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.17) 0%,rgba(250,249,245,.07) 42%,transparent 72%);opacity:0}
+.dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.15) 42%,transparent 74%);opacity:0}
 .dock.onfoot::before{opacity:0}.dock.onfoot::after{opacity:1}
 .dock form{transition:box-shadow .25s}
-.dock.onfoot form{box-shadow:0 0 44px 4px rgba(250,249,245,.12),0 10px 30px rgba(0,0,0,.35)}
+.dock.onfoot form{box-shadow:0 0 56px 10px rgba(250,249,245,.26),0 10px 30px rgba(0,0,0,.35)}
 .dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
@@ -324,15 +324,33 @@ const patch = (id, ch) => { const i = find(id); if (i) save({ ...i, ...ch, updat
 
 /* ---------- capture ---------- */
 const txt = $('#txt');
+/* Tapping the capture box: open the keyboard without jumping the page.
+   iPhone normally scrolls the whole page down when a box pinned to the bottom gets focus. */
+let holdY = null, holdT = 0, tapX = 0, tapY = 0;
+txt.addEventListener('touchstart', e => { const t = e.touches[0]; tapX = t.clientX; tapY = t.clientY; }, { passive: true });
+txt.addEventListener('touchend', e => {
+  if (document.activeElement === txt) return; // already typing: let taps place the cursor normally
+  const t = e.changedTouches[0]; if (Math.abs(t.clientX - tapX) > 10 || Math.abs(t.clientY - tapY) > 10) return;
+  e.preventDefault(); holdY = scrollY; holdT = Date.now(); txt.focus({ preventScroll: true });
+}, { passive: false });
+txt.addEventListener('focus', () => { if (holdY === null) { holdY = scrollY; holdT = Date.now(); } });
+addEventListener('scroll', () => { if (holdY !== null && Date.now() - holdT < 700 && Math.abs(scrollY - holdY) > 2) scrollTo(0, holdY); }, { passive: true });
+txt.addEventListener('blur', () => { holdY = null; });
+/* With the keyboard up, lift the capture box to sit right on top of it. */
+const vv = window.visualViewport;
+if (vv) {
+  const lift = () => { const gap = Math.max(0, innerHeight - vv.height - vv.offsetTop); $('.dock').style.transform = gap > 40 ? `translateY(${-gap}px)` : ''; };
+  vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift);
+}
 const grow = () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 180) + 'px'; };
 txt.addEventListener('input', grow);
 function catchIt(){
-  const t = txt.value.trim(); if (!t) { txt.focus(); return; }
+  const t = txt.value.trim(); if (!t) { txt.focus({ preventScroll: true }); return; }
   if (!store) { toast('Still opening the vault. One moment.'); return; }
   if (listening && rec) rec.stop();
   const n = Date.now(), i = { id: uid(), text: t, star: false, arch: false, created: n, updated: n };
   fresh = i.id; if (view === 'arch') setView('inbox');
-  store.save(i); txt.value = ''; heard = ''; grow(); txt.focus();
+  store.save(i); txt.value = ''; heard = ''; grow(); txt.focus({ preventScroll: true });
 }
 $('#cap').addEventListener('submit', e => { e.preventDefault(); catchIt(); });
 txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); catchIt(); } });

@@ -2,7 +2,7 @@
    Only the blank app is cached here. Your ideas live in the app's own
    on-phone storage and never pass through this file or any server.
    VERSION is rewritten by tools/build_sw.py; a new value makes phones pick up updates. */
-const VERSION = '81d0b58e63fc';
+const VERSION = 'c33133c81bb6';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'fonts/newsreader.woff2', 'fonts/newsreader-italic.woff2', 'fonts/jakarta-500.woff2', 'fonts/jakarta-700.woff2', 'fonts/jakarta-800.woff2',
   'fonts/plexmono-400.woff2', 'fonts/plexmono-500.woff2', 'icons/apple-touch-icon-v2.png', 'icons/favicon-32-v2.png', 'icons/icon-192-v2.png', 'icons/icon-512-v2.png', 'icons/icon-maskable-512-v2.png'];
 const CACHE = 'vault-' + VERSION;
