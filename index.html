@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#F4F5F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10141B" media="(prefers-color-scheme: dark)">
 <title>Idea Vault</title>
+<script>try{var t=localStorage.getItem('ideaVault.theme');t={light:'default-purple',sunset:'default-purple',dark:'arabian-nights'}[t]||t;if(['arabian-nights','desert-glow','default-purple'].indexOf(t)<0)t='default-purple';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='default-purple'}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
@@ -28,23 +29,17 @@
 --sky:light-dark(#4D7C94,#84B4CC);--sky-soft:light-dark(rgba(77,124,148,.10),rgba(132,180,204,.13));--brass:light-dark(#C88A2E,#EAB35E);
 --glow:light-dark(rgba(242,206,148,.24),rgba(232,168,82,.10));--shadow:light-dark(rgba(39,43,46,.045),rgba(0,0,0,.28));
 --foot:#22262A;--card:0 6px 22px var(--shadow);
+--bg-img:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%);
 --serif:Newsreader,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* Desert sunset: lavender sky, peach cards with a neon glow */
-:root[data-theme=sunset]{color-scheme:light;
---desk:#CDB8EF;--paper:#E6DAF8;--slip:#FFD9B2;--sheet:#F1E7FB;--well:#F5ECFB;
---ink:#2D1D45;--ink2:#5A4577;--mute:#7C679B;
---spark:#EE6F2A;--spark-soft:rgba(238,111,42,.17);--sky:#7446C9;--sky-soft:rgba(116,70,201,.14);--brass:#E0571B;
---glow:rgba(255,168,118,.55);--shadow:rgba(60,30,90,.14);--foot:#2A1B40;
---card:0 0 0 1px rgba(255,150,84,.85),0 0 14px rgba(255,122,72,.65),0 0 34px rgba(214,96,255,.5)}
-:root[data-theme=sunset] .list{gap:20px}
+
 *{box-sizing:border-box;min-width:0}
 html{background:var(--desk)}
 #scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
 html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 button,input,textarea,label{touch-action:manipulation}
-body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk)}
+body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:999px;padding:0 14px;font-family:var(--sans);font-weight:700;font-size:14px}
 :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
@@ -56,8 +51,7 @@ svg{width:18px;height:18px;flex:none}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk);padding:14px 0 10px}
-header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:var(--desk);-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent);pointer-events:none}
+header{position:sticky;top:0;z-index:10;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 32px;margin-bottom:-22px;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
 .top{display:flex;align-items:center;gap:10px}
 .brand{flex:1}
 .brand h1{margin:0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
@@ -156,11 +150,11 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock{--cut:0px;--p:0}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.dock::before{top:-72px;background:var(--desk);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
+.dock::before{top:-72px;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
 .dock::after{top:-130px;background:radial-gradient(closest-side at 50% 62%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.18) 40%,rgba(250,249,245,.06) 72%,transparent 100%);background-size:100% 100%;opacity:var(--p)}
 .dock form{box-shadow:0 0 56px 10px rgba(250,249,245,calc(.26*var(--p))),0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 .dock .col{pointer-events:auto}
-.dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
+.dock form{background:var(--paper);border-radius:20px;padding:10px}
 #txt{width:100%;border:0;resize:none;background:var(--well);border-radius:14px;padding:12px 14px;min-height:52px;max-height:180px;font:18px/1.4 var(--serif);color:var(--ink);display:block}
 #txt::placeholder{font-style:italic;color:var(--mute)}
 #txt:focus-visible{outline:2px solid var(--spark);outline-offset:0}
@@ -272,6 +266,83 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
   </section>
 </div>
 
+<style>
+/* ===== Default Purple: pastel lavender-peach, purple neon on the idea text only ===== */
+:root[data-theme=default-purple]{color-scheme:light;
+--desk:#bca2eb;--paper:rgba(245,240,252,.85);--slip:#fbd3a8;--sheet:#f3ecfc;--well:rgba(255,255,255,.85);
+--ink:#2d1042;--ink2:#4d365c;--mute:#8a7aa3;--spark:#ef6c26;--spark-soft:rgba(239,108,38,.16);
+--sky:#6a3fb5;--sky-soft:rgba(106,63,181,.12);--brass:#e0571b;--shadow:rgba(90,40,120,.14);
+--card:0 6px 18px rgba(210,120,190,.25);--foot:#2b123d;
+--bg-img:radial-gradient(ellipse 95vw 42vh at 50% 0%,rgba(243,198,184,.95),rgba(243,198,184,.35) 55%,transparent 80%),linear-gradient(#dcbde6,#d1b4f0 42%,#bca2eb)}
+[data-theme=default-purple] .brand h1{color:#2d1042}
+[data-theme=default-purple] .brand p{color:#4d365c}
+[data-theme=default-purple] #theme,[data-theme=default-purple] #bkBtn{background:#fde0b8;color:#3b1f4f}
+[data-theme=default-purple] .tabs button{color:#4a2f5e}
+[data-theme=default-purple] .tabs button[aria-pressed=true]{background:#2b123d;color:#fff}
+[data-theme=default-purple] .tabs button[aria-pressed=true] .n{color:#fff}
+[data-theme=default-purple] .slip .t{color:#3a0e5c;text-shadow:0 0 2px rgba(145,50,220,.6),0 0 6px rgba(120,30,200,.45),0 0 12px rgba(90,15,160,.25)}
+[data-theme=default-purple] .slip .t .ht{text-shadow:none}
+[data-theme=default-purple] .when{color:#785296}
+[data-theme=default-purple] .acts button{color:#421d59}
+[data-theme=default-purple] .dock form{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[data-theme=default-purple] #resur{background:#e2d4f5;color:#5b2f9a}
+[data-theme=default-purple] #mic{background:rgba(255,255,255,.9);color:#3b1f4f}
+[data-theme=default-purple] #catch{background:#ef6c26;color:#fff;box-shadow:none}
+
+/* ===== Desert Glow: bronze-amber glass with rim lighting ===== */
+:root[data-theme=desert-glow]{color-scheme:dark;
+--desk:#140d1d;--paper:rgba(45,30,35,.72);--slip:#3a2630;--sheet:#22151f;--well:rgba(110,75,65,.35);
+--ink:#fce4bc;--ink2:#e5cbb0;--mute:#c9a98c;--spark:#ff9d2e;--spark-soft:rgba(255,157,46,.16);
+--sky:#f7b86f;--sky-soft:rgba(247,184,111,.14);--brass:#ffd99c;--shadow:rgba(0,0,0,.4);--foot:#0e0914;
+--card:inset 0 1px 0 rgba(255,205,140,.45),inset 0 -1px 0 rgba(255,160,70,.3),0 -8px 22px -12px rgba(255,165,75,.7),0 10px 26px -14px rgba(255,140,50,.6),0 0 18px rgba(255,140,50,.14);
+--bg-img:radial-gradient(ellipse 90vw 40vh at 50% 0%,rgba(217,119,36,.28),transparent 75%),radial-gradient(ellipse 80vw 35vh at 50% 55%,rgba(217,119,36,.13),transparent 75%),linear-gradient(#1b1226,#140d1d)}
+[data-theme=desert-glow] .brand h1{color:#ffd99c;text-shadow:0 0 16px rgba(255,165,60,.65)}
+[data-theme=desert-glow] .brand p{color:#e5cbb0}
+[data-theme=desert-glow] #theme,[data-theme=desert-glow] #bkBtn{background:rgba(180,100,45,.28);border:1px solid rgba(255,160,70,.7);box-shadow:0 0 18px rgba(255,150,60,.45);color:#ffd99c}
+[data-theme=desert-glow] .tabs button{color:#f0be82}
+[data-theme=desert-glow] .tabs button .n{color:#f0be82;opacity:.7}
+[data-theme=desert-glow] .tabs button[aria-pressed=true]{background:linear-gradient(135deg,rgba(210,95,30,.65),rgba(140,60,25,.65));border:1px solid rgba(255,170,90,.8);box-shadow:0 0 18px rgba(255,130,40,.5);color:#fff3e0}
+[data-theme=desert-glow] .tabs button[aria-pressed=true] .n{color:#fff3e0}
+[data-theme=desert-glow] .find{background:rgba(110,75,65,.35);border:1px solid rgba(255,195,130,.55);box-shadow:0 -2px 14px rgba(255,160,70,.3)}
+[data-theme=desert-glow] #q::placeholder{color:#c9a98c}
+[data-theme=desert-glow] .slip{background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,160,80,.26),transparent 72%),linear-gradient(145deg,rgba(95,58,42,.55),rgba(48,30,38,.65));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,155,70,.45)}
+[data-theme=desert-glow] .slip.star{border-left:3px solid var(--brass)}
+[data-theme=desert-glow] .slip .t{color:#fce4bc}
+[data-theme=desert-glow] .when{color:#e5cbb0;opacity:.8}
+[data-theme=desert-glow] .acts button{color:#f7b86f}
+[data-theme=desert-glow] .dock form{background:rgba(45,30,35,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,170,90,.35)}
+[data-theme=desert-glow] #txt{background:rgba(255,255,255,.07);border:1px solid rgba(255,195,130,.35);color:#fce4bc}
+[data-theme=desert-glow] #txt::placeholder{color:#e0b88e}
+[data-theme=desert-glow] #resur,[data-theme=desert-glow] #mic{background:rgba(180,100,45,.18);border:1px solid rgba(255,160,70,.45);color:#ffd99c}
+[data-theme=desert-glow] #catch{background:linear-gradient(135deg,#ff9d2e,#ea580c);color:#fff;box-shadow:0 0 22px rgba(255,130,30,.65)}
+
+/* ===== Arabian Nights: matte velvet plum with warm amber ===== */
+:root[data-theme=arabian-nights]{color-scheme:dark;
+--desk:#0f0a17;--paper:rgba(30,22,40,.88);--slip:rgba(36,26,46,.9);--sheet:#1c1328;--well:rgba(255,255,255,.06);
+--ink:#f6d59e;--ink2:#d4b89f;--mute:#b59e8d;--spark:#f28c28;--spark-soft:rgba(242,140,40,.15);
+--sky:#f2b36b;--sky-soft:rgba(242,179,107,.12);--brass:#f5c578;--shadow:rgba(0,0,0,.35);--foot:#0a0710;
+--card:0 0 12px rgba(230,120,30,.18);
+--bg-img:radial-gradient(ellipse 85vw 38vh at 50% 0%,rgba(217,119,6,.18),transparent 75%),linear-gradient(#181124,#0f0a17)}
+[data-theme=arabian-nights] .brand h1{color:#f5c578;text-shadow:0 0 12px rgba(245,166,35,.45)}
+[data-theme=arabian-nights] .brand p{color:#d4b89f}
+[data-theme=arabian-nights] #theme,[data-theme=arabian-nights] #bkBtn{background:rgba(45,32,56,.85);border:1px solid rgba(235,155,75,.5);box-shadow:0 0 14px rgba(235,155,75,.25);color:#f5c578}
+[data-theme=arabian-nights] .tabs button{color:#e0a96d}
+[data-theme=arabian-nights] .tabs button .n{color:#e0a96d;opacity:.7}
+[data-theme=arabian-nights] .tabs button[aria-pressed=true]{background:#23172b;border:1px solid #d9822b;box-shadow:0 0 12px rgba(217,130,43,.35);color:#f7c873}
+[data-theme=arabian-nights] .tabs button[aria-pressed=true] .n{color:#f7c873}
+[data-theme=arabian-nights] .find{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,120,.25)}
+[data-theme=arabian-nights] #q::placeholder{color:#b59e8d}
+[data-theme=arabian-nights] .slip{background:rgba(36,26,46,.9);border:1px solid rgba(230,140,60,.4)}
+[data-theme=arabian-nights] .slip.star{border-left:3px solid var(--brass)}
+[data-theme=arabian-nights] .slip .t{color:#f6d59e}
+[data-theme=arabian-nights] .when{color:#f2b36b;opacity:.75}
+[data-theme=arabian-nights] .acts button{color:#f2b36b}
+[data-theme=arabian-nights] .dock form{background:rgba(30,22,40,.88);border:1px solid rgba(245,197,120,.18)}
+[data-theme=arabian-nights] #txt{background:rgba(255,255,255,.07);border:1px solid rgba(245,197,120,.25);color:#f6d59e}
+[data-theme=arabian-nights] #txt::placeholder{color:#c9a27a}
+[data-theme=arabian-nights] #resur,[data-theme=arabian-nights] #mic{background:rgba(255,255,255,.05);border:1px solid rgba(245,197,120,.3);color:#f5c578}
+[data-theme=arabian-nights] #catch{background:linear-gradient(135deg,#f28c28,#e06319);color:#fff;box-shadow:0 0 16px rgba(242,140,40,.45)}
+</style>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -305,13 +376,16 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 /* ---------- theme ---------- */
 const TK = 'ideaVault.theme';
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-try { const t = localStorage.getItem(TK); if (t) document.documentElement.dataset.theme = t; } catch {}
+{ let t = null; try { t = localStorage.getItem(TK); } catch {}
+  const old = { light: 'default-purple', sunset: 'default-purple', dark: 'arabian-nights' };
+  t = old[t] || t; if (!['arabian-nights', 'desert-glow', 'default-purple'].includes(t)) t = 'default-purple';
+  document.documentElement.dataset.theme = t; }
 const THEMES = [
-  { id: 'light', name: 'Light', note: 'Morning paper and marigold', meta: '#F4F5F2', sw: ['#F4F5F2', '#FFFFFF', '#D4812A'] },
-  { id: 'dark', name: 'Dark', note: 'The same, after sundown', meta: '#10141B', sw: ['#10141B', '#1D232F', '#E8A852'] },
-  { id: 'sunset', name: 'Desert sunset', note: 'Lavender sky, peach cards, neon glow', meta: '#CDB8EF', sw: ['#CDB8EF', '#FFD9B2', '#EE6F2A'] }
+  { id: 'arabian-nights', name: 'Arabian Nights', note: 'Matte velvet plum, warm amber', meta: '#181124', sw: ['#181124', '#2d2038', '#f5c578'] },
+  { id: 'desert-glow', name: 'Desert Glow', note: 'Bronze glass with rim light', meta: '#1b1226', sw: ['#1b1226', '#6b4232', '#ff9d2e'] },
+  { id: 'default-purple', name: 'Default Purple', note: 'Lavender sky, peach cards', meta: '#dcbde6', sw: ['#d1b4f0', '#fbd3a8', '#ef6c26'] }
 ];
-const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const curTheme = () => document.documentElement.dataset.theme || 'default-purple';
 function applyTheme(id){
   document.documentElement.dataset.theme = id; try { localStorage.setItem(TK, id); } catch {}
   const t = THEMES.find(x => x.id === id); document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.meta);
@@ -322,7 +396,7 @@ function paintThemes(){
   $('#themes').innerHTML = THEMES.map(t => `<button type="button" class="th" data-t="${t.id}" aria-pressed="${t.id === c}">
     <span class="sw">${t.sw.map(x => `<i style="background:${x}"></i>`).join('')}</span><span>${t.name}<small>${t.note}</small></span><span class="ck">${ic.check}</span></button>`).join('');
 }
-{ const st = curTheme(), t = THEMES.find(x => x.id === st); if (document.documentElement.dataset.theme && t) document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.meta); }
+{ const t = THEMES.find(x => x.id === curTheme()); if (t) document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.meta); }
 $('#theme').innerHTML = ic.gear;
 $('#themes').addEventListener('click', e => { const b = e.target.closest('.th'); if (b) applyTheme(b.dataset.t); });
 function openS(){ paintThemes(); const v = $('#sveil'); v.style.display = 'flex'; v.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('open'))); }
