@@ -35,7 +35,7 @@ html{background:var(--desk)}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
 html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 button,input,textarea,label{touch-action:manipulation}
-body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background:radial-gradient(ellipse 80% 38% at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk)}
+body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:999px;padding:0 14px;font-family:var(--sans);font-weight:700;font-size:14px}
 :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
@@ -47,7 +47,8 @@ svg{width:18px;height:18px;flex:none}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--desk) 94%,transparent);padding:14px 0 10px}
+header{position:sticky;top:0;z-index:10;background:radial-gradient(ellipse 80vw 38vh at 50% 0%,var(--glow),transparent 72%) no-repeat,var(--desk);padding:14px 0 10px}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:var(--desk);-webkit-mask-image:linear-gradient(to bottom,#000,transparent);mask-image:linear-gradient(to bottom,#000,transparent);pointer-events:none}
 .top{display:flex;align-items:center;gap:10px}
 .brand{flex:1}
 .brand h1{margin:0;font-size:32px;line-height:1.05;font-weight:600;letter-spacing:-.01em}
@@ -146,8 +147,8 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .dock{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:transparent;pointer-events:none}
 .dock{--cut:0px;--p:0}
 .dock::before,.dock::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.dock::before{top:-64px;background:linear-gradient(to top,var(--desk) 0%,var(--desk) 52%,color-mix(in srgb,var(--desk) 75%,transparent) 66%,color-mix(in srgb,var(--desk) 35%,transparent) 82%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
-.dock::after{top:-80px;background:radial-gradient(ellipse 72% 58% at 50% 64%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.15) 42%,transparent 74%);opacity:var(--p)}
+.dock::before{top:-72px;background:var(--desk);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 48%,rgba(0,0,0,.8) 60%,rgba(0,0,0,.45) 74%,rgba(0,0,0,.15) 88%,transparent 100%);clip-path:inset(0 0 var(--cut) 0)}
+.dock::after{top:-130px;background:radial-gradient(closest-side at 50% 62%,rgba(250,249,245,.34) 0%,rgba(250,249,245,.18) 40%,rgba(250,249,245,.06) 72%,transparent 100%);background-size:100% 100%;opacity:var(--p)}
 .dock form{box-shadow:0 0 56px 10px rgba(250,249,245,calc(.26*var(--p))),0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
 .dock .col{pointer-events:auto}
 .dock form{background:var(--paper);border-radius:20px;padding:10px;box-shadow:0 -2px 30px var(--shadow),0 6px 22px var(--shadow)}
@@ -525,7 +526,7 @@ const footEl = $('.appfoot'), dockEl = $('.dock');
    and the glow eases in step with the scroll, so there's no sudden switch. */
 const syncFade = () => {
   const d = dockEl.getBoundingClientRect(), under = Math.max(d.bottom - footEl.getBoundingClientRect().top, 0);
-  const cut = Math.min(under, d.height), t = Math.min(under / (d.height * 2.5), 1), p = t * t * (3 - 2 * t);
+  const cut = Math.min(under, d.height + 72), t = Math.min(under / (d.height * 2.5), 1), p = t * t * (3 - 2 * t);
   dockEl.style.setProperty('--cut', cut + 'px'); dockEl.style.setProperty('--p', p.toFixed(3));
 };
 $('#scroller').addEventListener('scroll', syncFade, { passive: true }); addEventListener('resize', syncFade);
