@@ -27,8 +27,17 @@
 --spark:light-dark(#D4812A,#E8A852);--spark-soft:light-dark(rgba(212,129,42,.11),rgba(232,168,82,.14));
 --sky:light-dark(#4D7C94,#84B4CC);--sky-soft:light-dark(rgba(77,124,148,.10),rgba(132,180,204,.13));--brass:light-dark(#C88A2E,#EAB35E);
 --glow:light-dark(rgba(242,206,148,.24),rgba(232,168,82,.10));--shadow:light-dark(rgba(39,43,46,.045),rgba(0,0,0,.28));
+--foot:#22262A;--card:0 6px 22px var(--shadow);
 --serif:Newsreader,Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Desert sunset: lavender sky, peach cards with a neon glow */
+:root[data-theme=sunset]{color-scheme:light;
+--desk:#CDB8EF;--paper:#E6DAF8;--slip:#FFD9B2;--sheet:#F1E7FB;--well:#F5ECFB;
+--ink:#2D1D45;--ink2:#5A4577;--mute:#7C679B;
+--spark:#EE6F2A;--spark-soft:rgba(238,111,42,.17);--sky:#7446C9;--sky-soft:rgba(116,70,201,.14);--brass:#E0571B;
+--glow:rgba(255,168,118,.55);--shadow:rgba(60,30,90,.14);--foot:#2A1B40;
+--card:0 0 0 1px rgba(255,150,84,.85),0 0 14px rgba(255,122,72,.65),0 0 34px rgba(214,96,255,.5)}
+:root[data-theme=sunset] .list{gap:20px}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--desk)}
 #scroller{position:absolute;inset:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
@@ -76,7 +85,7 @@ header::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;b
     <div class="top">
       <div class="brand"><h1>Idea Vault</h1><p>Quiet Spark</p></div>
       <button id="bkBtn" type="button" class="hbtn" aria-label="Backup and restore"></button>
-      <button id="theme" type="button" class="hbtn" aria-label="Toggle light or dark"></button>
+      <button id="theme" type="button" class="hbtn" aria-label="Settings"></button>
     </div>
     <div class="tabs" role="group" aria-label="View">
       <button data-v="inbox" aria-pressed="true">Inbox<span class="n" id="nI">0</span></button>
@@ -97,7 +106,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 .note{font:13px var(--sans);color:var(--mute);margin:4px 2px 12px}
 .note:empty{display:none}
 .list{display:flex;flex-direction:column;gap:12px}
-.slip{background:var(--slip);border-radius:14px;padding:16px 16px 8px;box-shadow:0 6px 22px var(--shadow);border-left:3px solid transparent}
+.slip{background:var(--slip);border-radius:14px;padding:16px 16px 8px;box-shadow:var(--card);border-left:3px solid transparent}
 .slip.star{border-left-color:var(--brass)}
 .slip .t{margin:0 0 8px;font-size:19px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .ht{display:inline;min-height:0;padding:1px 6px;margin:0 1px;font:500 .78em var(--mono);color:var(--sky);background:var(--sky-soft);border-radius:999px;vertical-align:.08em}
@@ -123,7 +132,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
 </main>
 
 <style>
-.appfoot{background:#22262A;color:#E6E3DD;padding:28px 0 calc(204px + env(safe-area-inset-bottom));position:relative}
+.appfoot{background:var(--foot);color:#E6E3DD;padding:28px 0 calc(204px + env(safe-area-inset-bottom));position:relative}
 .appfoot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#D4812A,#F0B969,#4D7C94)}
 .appfoot .fin{display:grid;gap:16px}
 .fbrand{display:flex;align-items:center;gap:10px}
@@ -207,6 +216,14 @@ details{margin-top:4px;font:14px var(--sans);color:var(--ink2)}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 #bPaste{width:100%;min-height:90px;border:0;border-radius:12px;background:var(--well);padding:10px;font:16px var(--mono);color:var(--ink);resize:vertical}
 #bPasteGo{margin-top:8px;background:var(--ink);color:var(--desk)}
+.themes{display:flex;flex-direction:column;gap:10px}
+.th{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;border-radius:14px;padding:0 16px;background:var(--slip);box-shadow:0 6px 22px var(--shadow);color:var(--ink);font:700 15px var(--sans);text-align:start}
+.th small{display:block;font:400 12px var(--sans);color:var(--ink2)}
+.th>span{flex:none}.th>span:nth-child(2){flex:1}
+.th[aria-pressed=true]{outline:2px solid var(--spark);outline-offset:0}
+.th .ck{color:var(--spark);visibility:hidden}.th[aria-pressed=true] .ck{visibility:visible}
+.sw{display:flex;flex:none}
+.sw i{width:22px;height:22px;border-radius:50%;margin-right:-7px;border:2px solid var(--slip);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .bclose{margin-top:12px;width:100%;color:var(--ink2)}
 </style>
 <div id="veil" class="veil" aria-hidden="true">
@@ -221,6 +238,16 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
       <button type="button" id="sNext"></button>
       <button type="button" id="sClose"></button>
     </div>
+  </section>
+</div>
+
+<div id="sveil" class="veil" aria-hidden="true">
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="stH">
+    <div class="grab"></div>
+    <h2 id="stH">Settings</h2>
+    <p class="bmeta">Color theme</p>
+    <div class="themes" id="themes"></div>
+    <button type="button" class="bclose" id="stClose">Close</button>
   </section>
 </div>
 
@@ -264,6 +291,8 @@ const ic = {
   box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7 9l5 5 5-5M4 17v3h16v-3"/></svg>',
   copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M4 17v3h16v-3"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
   spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/></svg>'
 };
 const tagsOf = t => [...new Set((t.match(/#[\w-]+/g) || []).map(x => x.slice(1).toLowerCase()))];
@@ -277,9 +306,31 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const TK = 'ideaVault.theme';
 const dark = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
 try { const t = localStorage.getItem(TK); if (t) document.documentElement.dataset.theme = t; } catch {}
-const paintTheme = () => $('#theme').innerHTML = dark() ? ic.sun : ic.moon;
-paintTheme();
-$('#theme').addEventListener('click', () => { const t = dark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem(TK, t); } catch {} paintTheme(); });
+const THEMES = [
+  { id: 'light', name: 'Light', note: 'Morning paper and marigold', meta: '#F4F5F2', sw: ['#F4F5F2', '#FFFFFF', '#D4812A'] },
+  { id: 'dark', name: 'Dark', note: 'The same, after sundown', meta: '#10141B', sw: ['#10141B', '#1D232F', '#E8A852'] },
+  { id: 'sunset', name: 'Desert sunset', note: 'Lavender sky, peach cards, neon glow', meta: '#CDB8EF', sw: ['#CDB8EF', '#FFD9B2', '#EE6F2A'] }
+];
+const curTheme = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+function applyTheme(id){
+  document.documentElement.dataset.theme = id; try { localStorage.setItem(TK, id); } catch {}
+  const t = THEMES.find(x => x.id === id); document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.meta);
+  paintThemes();
+}
+function paintThemes(){
+  const c = curTheme();
+  $('#themes').innerHTML = THEMES.map(t => `<button type="button" class="th" data-t="${t.id}" aria-pressed="${t.id === c}">
+    <span class="sw">${t.sw.map(x => `<i style="background:${x}"></i>`).join('')}</span><span>${t.name}<small>${t.note}</small></span><span class="ck">${ic.check}</span></button>`).join('');
+}
+{ const st = curTheme(), t = THEMES.find(x => x.id === st); if (document.documentElement.dataset.theme && t) document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.meta); }
+$('#theme').innerHTML = ic.gear;
+$('#themes').addEventListener('click', e => { const b = e.target.closest('.th'); if (b) applyTheme(b.dataset.t); });
+function openS(){ paintThemes(); const v = $('#sveil'); v.style.display = 'flex'; v.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('open'))); }
+function closeS(){ const v = $('#sveil'); v.classList.remove('open'); v.setAttribute('aria-hidden', 'true'); setTimeout(() => v.style.display = 'none', 380); }
+$('#theme').addEventListener('click', openS);
+$('#stClose').addEventListener('click', closeS);
+$('#sveil').addEventListener('click', e => { if (e.target.id === 'sveil') closeS(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sveil').classList.contains('open')) closeS(); });
 
 /* ---------- state ---------- */
 let real = [], loaded = false, view = 'inbox', q = '', tag = null, editing = null, fresh = null, lastDel = null, store = null;
