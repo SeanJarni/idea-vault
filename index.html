@@ -39,7 +39,7 @@ html{background:var(--top)}
 /* No rubber-band scrolling past the top or bottom, same as Daybook and The Daily Brief */
 html,body{overscroll-behavior:none;height:100%;overflow:hidden}
 button,input,textarea,label{touch-action:manipulation}
-body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0}
+body{margin:0;height:100vh;height:100dvh;position:relative;color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip;background-color:var(--top);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:999px;padding:0 14px;font-family:var(--sans);font-weight:700;font-size:14px}
 :focus-visible{outline:2px solid var(--spark);outline-offset:2px}
@@ -51,7 +51,8 @@ svg{width:18px;height:18px;flex:none}
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:10;background-color:var(--desk);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 12px;transition:box-shadow .2s}
+header{position:sticky;top:0;z-index:10;background-color:var(--top);background-image:var(--bg-img);background-size:100vw 100vh;background-size:100vw 100dvh;background-repeat:no-repeat;background-position:0 0;padding:14px 0 12px;transition:box-shadow .2s}
+@media (display-mode:standalone){header{padding-top:22px}}
 header.lift{box-shadow:0 1px 0 var(--hair),0 10px 18px -12px var(--hshade)}
 .top{display:flex;align-items:center;gap:10px}
 .brand{flex:1}
@@ -144,7 +145,7 @@ main{padding:8px 0 24px;min-height:calc(100vh - 380px)}
   <div><div class="fbrand"><img src="icons/apple-touch-icon-v2.png" alt=""><b>Idea Vault</b></div><p class="ftag">Catch it before it drifts.</p></div>
   <nav class="fnav"><button type="button" data-go="inbox">Inbox</button><button type="button" data-go="star">Starred</button><button type="button" data-go="arch">Archived</button><button type="button" data-go="backup">Back up data</button></nav>
   <div class="fmeta" id="fmeta"></div>
-  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.2 &middot; Atlanta, GA</span></div>
+  <div class="fsmall"><span>&copy; 2026 Sean Jarnagin</span><span>Version 2.0.3 &middot; Atlanta, GA</span></div>
 </div></footer>
 </div>
 
